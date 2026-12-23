@@ -345,7 +345,7 @@ function removeEmptyParents(start, stop) {
 function assertSupportedCore(coreRoot) {
   const corePackage = JSON.parse(fs.readFileSync(path.join(coreRoot, 'package.json'), 'utf8'));
   const match = String(corePackage.version || '').match(/^(\d+)\.(\d+)\.(\d+)/);
-  if (!match || compareVersions(corePackage.version, '1.11.0') < 0) {
+  if (!match || compareVersions(corePackage.version, '1.25.0') < 0) {
     throw new Error(t('cli.error.unsupportedCore', { version: corePackage.version || 'unknown' }));
   }
   return corePackage.version;

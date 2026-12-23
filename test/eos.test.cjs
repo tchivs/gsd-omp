@@ -13,7 +13,9 @@ const Eos = require('../src/eos.cjs');
   assert.equal(binding.adapter.runtime, 'omp');
   assert.equal(binding.model.mode, 'passive');
   assert.equal(binding.hooks.bus, 'host');
-  assert.equal(binding.state.io, 'filesystem');
+  assert.equal(binding.axes.stateIO, 'filesystem');
+  assert.equal(Object.hasOwn(binding, 'state'), false);
+  assert.equal(Eos.initialize(), binding);
   assert.deepEqual(binding.negotiation.warnings, []);
 });
 

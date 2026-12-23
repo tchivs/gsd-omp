@@ -29,7 +29,7 @@ function resolveEngineRoot(startDir) {
       if (parent === dir) break;
       dir = parent;
     }
-    throw new Error('gsd-omp: @opengsd/gsd-core >=1.11.0 is required');
+    throw new Error('gsd-omp: @opengsd/gsd-core >=1.25.0 is required');
   }
 }
 
@@ -103,8 +103,10 @@ function resolveNodeBinary() {
 const NODE_BINARY = resolveNodeBinary();
 
 let corePlanningPaths;
+let coreResolveProjectContext;
 try {
   ({ planningPaths: corePlanningPaths } = require(path.join(GSD_CORE, 'bin', 'lib', 'planning-workspace.cjs')));
+  ({ resolveProjectContext: coreResolveProjectContext } = require(path.join(GSD_CORE, 'bin', 'lib', 'project-context.cjs')));
 } catch {
   corePlanningPaths = null;
 }
@@ -119,9 +121,11 @@ function resolvedPlanningPaths(cwd) {
     config: path.join(flat, 'config.json'),
     phases: path.join(flat, 'phases'),
   };
-  if (!corePlanningPaths) return fallback;
+  if (!corePlanningPaths || !coreResolveProjectContext) return fallback;
   try {
-    return { ...fallback, ...corePlanningPaths(cwd) };
+    // Core 1.25 requires a ProjectContext rather than a raw cwd. Resolve it
+    // for each call, preserving the active project's own planning paths.
+    return { ...fallback, ...corePlanningPaths(coreResolveProjectContext(cwd, { explicit: cwd })) };
   } catch {
     return fallback;
   }
@@ -1071,7 +1075,7 @@ module.exports = function gsdPiExtension(pi, options = {}) {
         if (parent === dir) break;
         dir = parent;
       }
-      throw new Error('gsd-omp: @opengsd/gsd-core >=1.11.0 is required');
+      throw new Error('gsd-omp: @opengsd/gsd-core >=1.25.0 is required');
     }
   }
 

@@ -4,12 +4,12 @@
 
 `gsd-omp` is an independently maintained CommonJS host plugin that adapts `@opengsd/gsd-core` to Oh My Pi (OMP). It negotiates GSD Embeddable Orchestration System (EoS) protocol 1, projects GSD agents and skills into an OMP runtime profile, and exposes GSD commands, `gsd_invoke`, status surfaces, and native task/session integrations.
 
-This is a pure Node.js package: there is no transpilation or bundling step. The `npm pack` tarball is the distribution artifact. The package requires Node.js `>=24.0.0` and GSD Core `>=1.11.0` (dependency range `^1.11.0`).
+This is a pure Node.js package: there is no transpilation or bundling step. The `npm pack` tarball is the distribution artifact. The package requires Node.js `>=24.0.0` and GSD Core `>=1.25.0` (dependency range `^1.25.0`).
 
 ## Architecture & Data Flow
 
 1. **Install and ownership** — `bin/gsd-omp.cjs` resolves the OMP runtime root (`--root` > `PI_CODING_AGENT_DIR` > `~/.omp/agent`), initializes EoS, checks the GSD Core version, builds projected artifacts, and performs a staged install. `.gsd-omp-manifest.json` records SHA-256 ownership so modified or unmanaged files are protected.
-2. **EoS contract** — `src/eos.cjs` loads GSD Core's Host-Integration SDK, negotiates protocol `1` with the `programmatic-cli` profile, and caches the imperative OMP adapter, passive model adapter, host hook bus, and filesystem state adapter.
+2. **EoS contract** — `src/eos.cjs` loads GSD Core's Host-Integration SDK, negotiates protocol `1` with the `programmatic-cli` profile, and caches the imperative OMP adapter, passive model adapter, and host hook bus. Filesystem state is a negotiated capability; the core CLI owns project-scoped state access.
 3. **Projection** — `src/projection.cjs` reads GSD Core `agents/`, `skills/`, and `commands/gsd/`. It rewrites runtime paths and `gsd:<name>` references, injects OMP tool/orchestration guidance, and emits artifacts under the selected runtime root's `agents/` and `skills/` directories. Core files remain the source of truth.
 4. **OMP extension load** — The generated `extensions/gsd-omp.ts` wrapper loads `src/extension.cjs` and passes the runtime root. The extension factory registers the GSD command surface, `gsd_invoke`, completions, resource discovery, status/widget/overlay integrations, and lifecycle handlers through capability-checked OMP APIs.
 5. **Command execution** — `/gsd ...` and `gsd_invoke` resolve the bundled GSD Core `gsd-tools.cjs`, run it with the project as `cwd`, `GSD_RUNTIME=omp`, and the effective `GSD_AGENTS_DIR`, then return bounded output as OMP messages. Hook subprocesses are bounded and fail open unless a hook explicitly blocks a call.

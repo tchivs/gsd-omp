@@ -4,7 +4,9 @@ All notable changes to `gsd-omp` are recorded here in [Keep a Changelog](https:/
 
 ## [Unreleased]
 
-No unreleased changes recorded.
+### Fixed
+
+- Restore fresh installs with GSD Core 1.25.0 by removing unused rootless StateIO construction from EoS initialization. Keep state access scoped to each CLI invocation’s project and require the security-fixed core version (#83).
 
 ## [1.0.20] - 2026-08-29
 
