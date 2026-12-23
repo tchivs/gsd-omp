@@ -607,6 +607,29 @@ test('gsd slash command routes empty input to the GSD CLI help surface', async (
   }
 });
 
+test('GSD CLI state reads remain scoped to each invocation project', async () => {
+  const roots = [gsdProjectRoot(), gsdProjectRoot()];
+  try {
+    const sent = [];
+    const pi = mockPi();
+    pi.sendMessage = async (message) => { sent.push(message); };
+    extension(pi, { runtime: 'omp', runtimeRoot: roots[0] });
+    const markers = ['first-project-only', 'second-project-only'];
+    for (let i = 0; i < roots.length; i++) {
+      fs.writeFileSync(path.join(roots[i], '.planning', 'STATE.md'), '# State\n' + markers[i] + '\n');
+    }
+    for (const i of [0, 1, 0]) {
+      await pi.commands.get('gsd').handler('state get', { cwd: roots[i] });
+      const result = sent.at(-1).details;
+      assert.equal(result.ok, true);
+      assert.ok(result.stdout.includes(markers[i]));
+      assert.ok(!result.stdout.includes(markers[1 - i]));
+    }
+  } finally {
+    for (const root of roots) fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 function gsdProjectRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gsd-omp-task-track-'));
   fs.mkdirSync(path.join(root, '.planning'), { recursive: true });

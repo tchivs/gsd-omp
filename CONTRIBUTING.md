@@ -5,7 +5,7 @@ Thank you for contributing to `gsd-omp`, an MIT-licensed, independently maintain
 ## Development environment
 
 - Node.js `>=24.0.0` is required.
-- The package is CommonJS and depends on `@opengsd/gsd-core` `^1.11.0`.
+- The package is CommonJS and depends on `@opengsd/gsd-core` `^1.25.0`.
 - Oh My Pi with native ExtensionAPI support is needed for host integration work and the host smoke test.
 
 Clone the repository and install its development dependency:

@@ -62,7 +62,8 @@ function initialize() {
     adapter: SDK.createImperativeAdapter({ runtime: 'omp' }),
     model: SDK.createModelAdapter({ modelMode: 'passive' }),
     hooks: SDK.createHookBus({ bus: 'host' }),
-    state: SDK.createStateIO({ io: 'filesystem' }),
+    // State I/O is owned by the core CLI with each invocation's project cwd.
+    // Never construct a process-wide filesystem adapter without a workspace root.
   });
   return cached;
 }

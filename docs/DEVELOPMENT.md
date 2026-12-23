@@ -5,7 +5,7 @@ This guide covers local work on `gsd-omp`, an independently maintained CommonJS 
 
 ## Local setup
 
-The package requires Node.js `>=24.0.0` and resolves `@opengsd/gsd-core` from the package dependency (`^1.11.0`). From a checkout:
+The package requires Node.js `>=24.0.0` and resolves `@opengsd/gsd-core` from the package dependency (`^1.25.0`). From a checkout:
 
 ```bash
 git clone https://github.com/tchivs/gsd-omp.git

@@ -59,7 +59,7 @@ The boundary is deliberate: this package adapts host interfaces but does not pat
 An install performs these steps:
 
 1. Resolve `@opengsd/gsd-core` and run `Eos.initialize()`.
-2. Reject a bundled GSD Core version below `1.11.0`.
+2. Reject a bundled GSD Core version below `1.25.0`.
 3. Build `extensions/gsd-omp.ts`, a thin OMP module wrapper that imports `src/extension.cjs` and passes `{ runtime: "omp", runtimeRoot }`.
 4. Project every `gsd-*.md` agent and every `gsd-*` skill with a `SKILL.md` from the resolved core tree.
 5. Stage all files in a temporary transaction directory, replace prior targets only after ownership checks, and write `.gsd-omp-manifest.json`.
@@ -89,7 +89,7 @@ The declared axes are:
 | `runtime` | `bun` (the declared host capability) |
 | `effortSurface` | `none` |
 
-The initialized adapter bundle contains the imperative adapter (`runtime: 'omp'`), passive model adapter, host hook bus, and filesystem state adapter. The extension uses these negotiated capabilities as the compatibility contract, then invokes the public GSD CLI path resolved beneath the installed core tree.
+The initialized adapter bundle contains the imperative adapter (`runtime: 'omp'`), passive model adapter, and host hook bus. Filesystem state remains a negotiated capability, but no process-wide StateIO adapter is created. The extension invokes the public GSD CLI path beneath the installed core tree with the active project as cwd, so the core owns project-scoped state access.
 
 Responsibilities are intentionally separate:
 

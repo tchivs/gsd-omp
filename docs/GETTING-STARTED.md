@@ -9,7 +9,7 @@ For the architecture and runtime boundaries, see [Architecture](ARCHITECTURE.md)
 
 - Node.js `>=24.0.0`.
 - Oh My Pi with native `ExtensionAPI` support. The repository's CI exercises OMP `17.0.3` and `latest`.
-- GSD Core `>=1.11.0`. The compatible `@opengsd/gsd-core` dependency (`^1.11.0`) is installed with `gsd-omp`.
+- GSD Core `>=1.25.0`. The compatible `@opengsd/gsd-core` dependency (`^1.25.0`) is installed with `gsd-omp`.
 - A project directory in which GSD can create its `.planning/` state when you start a GSD workflow.
 
 ## Installation

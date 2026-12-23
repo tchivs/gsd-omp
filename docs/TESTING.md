@@ -98,7 +98,7 @@ GSD_OMP_BIN=gsd-omp OMP_VERSION=latest node scripts/host-smoke.cjs
 
 The script creates an isolated temporary runtime root, so the smoke test does not modify the developer's normal `~/.omp/agent`. It checks:
 
-1. Installer JSON reports protocol `1`, a GSD Core version satisfying the declared `^1.11.0` range, and more than 50 installed artifacts.
+1. Installer JSON reports protocol `1`, a GSD Core version satisfying the declared `^1.25.0` range, and more than 50 installed artifacts.
 2. `doctor --json` reports `ok: true`, profile `programmatic-cli`, and empty `missing`/`modified` arrays.
 3. `descriptor --json` reports protocol `1`, profile `programmatic-cli`, native-extension transport, and Bun runtime.
 4. OMP reaches `ready` without an `extension_error` and publishes `/gsd`, `/gsd-next`, `/gsd-plan-phase`, and `/gsd-status` from the extension.
